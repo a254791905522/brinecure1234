@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6edd6">
+    <meta name="color-scheme" content="light">
+    <title>Privacy — BrineCure</title>
+    <meta name="description" content="Privacy note for BrineCure version 1.0. The App Store label says the game does not collect data. No ads, no Game Center, and no publisher account described.">
+    <style>
+        :root {
+            --paper: #f6edd6;
+            --paper-deep: #efe3c4;
+            --cream: #fffaf0;
+            --ink: #24356e;
+            --ink-soft: #3c4e86;
+            --navy: #1e3268;
+            --wood: #c4894a;
+            --wood-deep: #a56f34;
+            --blue: #3a6fe0;
+            --blue-deep: #2c56b4;
+            --green: #2ea84a;
+            --green-deep: #1f8a38;
+            --red: #e0454e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+                radial-gradient(circle at 78% 40%, rgba(36, 53, 110, 0.05) 0 1px, transparent 1.6px),
+                repeating-linear-gradient(180deg, transparent 0 13px, rgba(36, 53, 110, 0.03) 14px);
+            background-size: 17px 17px, 23px 23px, auto;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #c9d4ff; color: var(--navy); }
+
+        svg { display: block; }
+
+        a { color: var(--blue-deep); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--cream);
+            color: var(--navy);
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 3px solid var(--navy);
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(246, 237, 214, 0.94);
+            border-bottom: 3px solid var(--navy);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .brand svg { width: 40px; height: 40px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 800;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .nav-links a { color: var(--navy); text-decoration: none; }
+        .nav-links a:hover { color: var(--green-deep); }
+        .nav-links a[aria-current="page"] { color: var(--green-deep); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 3px solid var(--navy);
+            box-shadow: 0 4px 0 var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--cream);
+            white-space: nowrap;
+            background: linear-gradient(180deg, #6b95f0, var(--blue-deep));
+        }
+
+        .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--navy); }
+        .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--navy); }
+        .nav .btn { padding: 8px 12px; font-size: 0.82rem; }
+
+        .btn-green {
+            background: linear-gradient(180deg, #45c45e, var(--green-deep));
+            color: var(--cream);
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 22px 56px;
+            display: grid;
+            grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .rail {
+            position: sticky;
+            top: 78px;
+            background-image: linear-gradient(180deg, #d7a15e, #c4894a);
+            border: 3px solid var(--navy);
+            border-radius: 22px;
+            padding: 14px 14px 12px;
+            box-shadow: 0 6px 0 rgba(30, 50, 104, 0.12);
+        }
+
+        .rail p {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cream);
+            text-shadow: 0 1px 0 var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .rail ol { list-style: none; display: grid; gap: 4px; }
+
+        .rail a {
+            display: block;
+            text-decoration: none;
+            color: var(--navy);
+            background: rgba(255, 250, 240, 0.88);
+            border-radius: 10px;
+            padding: 6px 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .rail a:hover { background: var(--cream); }
+
+        .sheet { min-width: 0; }
+
+        .ribbon-wrap { text-align: center; margin-bottom: -14px; position: relative; z-index: 1; }
+
+        .ribbon {
+            display: inline-block;
+            background: var(--green);
+            color: var(--cream);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 3px solid var(--navy);
+            padding: 6px 18px;
+            clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+        }
+
+        .note {
+            background: var(--cream);
+            border: 4px solid var(--navy);
+            border-radius: 28px;
+            box-shadow: 0 10px 0 rgba(30, 50, 104, 0.12);
+            padding: 28px 22px 8px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin: 8px 0 12px;
+        }
+
+        .deck { font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+
+        .dated {
+            display: inline-block;
+            margin-top: 14px;
+            background: var(--paper);
+            border: 3px solid var(--navy);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .stamps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 16px 0 6px;
+        }
+
+        .stamp {
+            background: var(--paper);
+            border: 3px solid var(--navy);
+            border-radius: 16px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stamp b { display: block; font-size: 0.95rem; }
+        .stamp span { display: block; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; }
+
+        .note section {
+            padding: 18px 4px 16px;
+            border-top: 2px dashed rgba(36, 53, 110, 0.28);
+        }
+
+        .salt {
+            display: inline-block;
+            color: var(--blue-deep);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        h2 { font-size: 1.45rem; color: var(--navy); margin-bottom: 8px; line-height: 1.15; }
+
+        .note p { font-weight: 650; color: var(--ink-soft); margin-bottom: 10px; }
+        .note p:last-child { margin-bottom: 0; }
+        .note a { font-weight: 800; }
+
+        .foot-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 14px;
+            border-top: 3px solid var(--navy);
+        }
+
+        .back {
+            color: var(--navy);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 3px solid var(--navy);
+        }
+
+        footer {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 8px 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        footer a { color: var(--navy); text-decoration: none; }
+        footer a:hover { border-bottom: 2px solid var(--navy); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .wrap { grid-template-columns: minmax(0, 1fr); }
+            .rail { position: static; }
+            .stamps { grid-template-columns: 1fr; }
+            .nav, .wrap, footer { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.78rem; letter-spacing: 0; gap: 6px; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav-links { gap: 10px; }
+            .nav .btn { padding: 7px 10px; font-size: 0.75rem; }
+            h1, .deck, .note p { overflow-wrap: break-word; }
+            .note { padding: 26px 16px 8px; }
+            .foot-row .btn { white-space: normal; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M14 26 L32 16 L50 26 L32 36 Z" fill="#f4f8fc" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M14 26 V42 L32 52 V36 Z" fill="#d5e3f4" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M50 26 V42 L32 52 V36 Z" fill="#fff" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                BrineCure
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Overview</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <nav class="rail" aria-label="On this note">
+            <p>In the note</p>
+            <ol>
+                <li><a href="#cut">The cut</a></li>
+                <li><a href="#mastery">Marks</a></li>
+                <li><a href="#omitted">Left out</a></li>
+                <li><a href="#store-label">The label</a></li>
+                <li><a href="#seller">Seller</a></li>
+                <li><a href="#retention">How long</a></li>
+                <li><a href="#children">Ages 4+</a></li>
+                <li><a href="#apple-backup">Apple</a></li>
+                <li><a href="#static-pages">This site</a></li>
+                <li><a href="#requests">Requests</a></li>
+                <li><a href="#revisions">Revisions</a></li>
+                <li><a href="#support">Support</a></li>
+            </ol>
+        </nav>
+
+        <article class="sheet" id="content">
+            <div class="ribbon-wrap">
+                <p class="ribbon">Version 1.0</p>
+            </div>
+            <div class="note">
+                <h1>A cure is not a profile.</h1>
+                <p class="deck">This note is about BrineCure, the curing puzzle, and the two pages on this site. It follows the version 1.0 listing: twelve cuts, salt you place by hand, a CURE button, and an App Store privacy label that says data is not collected.</p>
+                <p class="dated">16 December 2026</p>
+
+                <div class="stamps" aria-label="Practices described for version 1.0">
+                    <div class="stamp"><b>No collection</b><span>Label on the store</span></div>
+                    <div class="stamp"><b>No ads</b><span>Named in the feature list</span></div>
+                    <div class="stamp"><b>No Game Center</b><span>Not enabled</span></div>
+                </div>
+
+                <section id="cut">
+                    <p class="salt">The cut</p>
+                    <h2>Taps, piles, and ticks</h2>
+                    <p>You play a cut that is already split into zones. A tap chooses a salt point. The strip above the meat previews the spread. CURE runs diffusion forward, tick by tick, until the zones sit in the window or the banner says UNEVEN CURE. That is the whole input the puzzle describes.</p>
+                    <p>Version 1.0 does not present a sign-in, a friends list, or a public name. Game Center is off for this listing, so a pile of salt is not attached to an Apple leaderboard. The publisher is not described as receiving the points you tapped or the order of the ticks.</p>
+                </section>
+
+                <section id="mastery">
+                    <p class="salt">Marks</p>
+                    <h2>Complete, Clean, Perfect</h2>
+                    <p>When the window is hit, the board can show WELL CURED. The store then distinguishes COMPLETE, CLEAN, and PERFECT by how few salt points the solution used. A miss shows UNEVEN CURE and offers RETRY or LEVEL SELECT. Retries are unlimited. There is no life counter and no timer in the feature list.</p>
+                    <p>Nothing on the listing describes those marks being copied to a server the publisher can open. If the app remembers a cleared cut or a PERFECT on this device, that memory is the game’s own state. It is not a scoreboard account.</p>
+                </section>
+
+                <section id="omitted">
+                    <p class="salt">Left out</p>
+                    <h2>What 1.0 refuses</h2>
+                    <p>The feature list is explicit about absences: no lives, no timers, no currencies, and no ads. There is no shop in that description, and no ad network is named because none is described. This note does not invent an analytics company to fill the gap.</p>
+                    <p>Checkpoints and a mid-run re-salt, on the later levels, are still moves inside the puzzle. They are not described as messages sent off the device. A later build that adds a network feature, an account, or advertising needs a different note. Until then, if the privacy label on the installed build and this page ever disagree, believe the label shipped with that build, and this page should be rewritten to match it.</p>
+                </section>
+
+                <section id="store-label">
+                    <p class="salt">The label</p>
+                    <h2>The line under Privacy</h2>
+                    <p>On the App Store, the developer states that BrineCure does not collect data from the app. Apple shows that statement as the developer’s and says Apple has not verified it. “Data Not Collected” is about information leaving the app for the developer. It is a different fact from a mastery mark that never leaves the phone.</p>
+                </section>
+
+                <section id="seller">
+                    <p class="salt">Seller</p>
+                    <h2>The name on the listing</h2>
+                    <p>BrineCure is the product these pages describe. The App Store names the seller, and the copyright line on the listing is © Ahmed Saeed 2026. These pages use the product name, that copyright line, and the store link.</p>
+                    <p>They do not add a street address, a personal email, or a separate website.</p>
+                </section>
+
+                <section id="retention">
+                    <p class="salt">How long</p>
+                    <h2>Nothing for the publisher to keep</h2>
+                    <p>A retention period applies to data a publisher stores. Version 1.0 is indicated as collecting none, so this note does not describe a file of cures, salt counts, or device identifiers waiting on a publisher server.</p>
+                    <p>Progress that the app keeps, if it keeps any, lasts with that install. Delete the app and the system removes the install in the ordinary way. An Apple backup is a separate copy, kept on Apple’s schedule, and it is not something this note can erase.</p>
+                </section>
+
+                <section id="children">
+                    <p class="salt">Ages 4+</p>
+                    <h2>Smaller players</h2>
+                    <p>Apple rates BrineCure 4+. A child can place salt, miss a zone, and retry without an account screen, a birthday, or a parent’s email. This version has no ads to tap. A word is never asked for. The puzzle does not build a profile from play.</p>
+                    <p>A parent who wants the game gone deletes the app. Screen Time and Family Sharing, if you use them, are Apple’s controls.</p>
+                </section>
+
+                <section id="apple-backup">
+                    <p class="salt">Apple</p>
+                    <h2>The store, the receipt, the backup</h2>
+                    <p>Download, update, and refund questions go to Apple. The listing used for this note is free, and it does not describe a publisher login inside the game. The install needs iOS 15 or later and is designed for iPad. The same listing also names iPhone, iPod touch, Mac with Apple silicon, and Apple Vision, and it says the app is not verified for macOS.</p>
+                    <p>If the device is backed up with Apple, the backup can include the app’s local data. The publisher is not described as reading that backup. Apple’s privacy policy covers it. Apple may process a download or a backup on Apple’s systems, including outside your country.</p>
+                </section>
+
+                <section id="static-pages">
+                    <p class="salt">This site</p>
+                    <h2>Two static pages</h2>
+                    <p>The introduction and this note are files. There is no form, no comment box, and no field that submits a score, a salt layout, or an email. Opening a page is not the same thing as playing a cut, and the game is not described as posting a board here.</p>
+                    <p>The host that delivers the files may record the ordinary fact that a browser requested one. That log is not a BrineCure account. The store text is in English. This note is in English.</p>
+                </section>
+
+                <section id="requests">
+                    <p class="salt">Requests</p>
+                    <h2>When a privacy law lets you ask</h2>
+                    <p>Access, correction, and deletion matter for personal data a publisher actually holds. The label for this version says the developer does not collect data from the app, so there is no publisher file of your cures to search, export, or amend from here.</p>
+                    <p>Where a law such as the GDPR applies, it applies to personal data a controller has. This note does not state a legal basis for advertising or analytics, because version 1.0 is not described as doing either. A request about BrineCure cannot delete an Apple device backup. Ask Apple about that copy.</p>
+                </section>
+
+                <section id="revisions">
+                    <p class="salt">Revisions</p>
+                    <h2>When this note is replaced</h2>
+                    <p>The date above belongs to this text, written for version 1.0. If a later build starts collecting data, showing ads, opening accounts, or turning Game Center on, this page will be replaced and the date will move with it. The privacy label on the App Store for the build on your device is the statement attached to that exact version.</p>
+                </section>
+
+                <section id="support">
+                    <p class="salt">Support</p>
+                    <h2>Through the store page</h2>
+                    <p>Questions about this note can go through the support route on the App Store product page: <a href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4">BrineCure</a>. Do not include an Apple ID password. The game is not described as having an account password to reset.</p>
+                </section>
+
+                <div class="foot-row">
+                    <a class="back" href="index.html">Back to the cuts</a>
+                    <a class="btn btn-green" href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <span>BrineCure</span>
+        <span>© Ahmed Saeed 2026</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>

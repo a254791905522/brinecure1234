@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6edd6">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-itunes-app" content="app-id=6841439405">
+    <title>BrineCure — Place the salt, hit the sweet spot</title>
+    <meta name="description" content="BrineCure is a casual curing puzzle. Place salt on numbered zones, read the spread, and tap CURE. Twelve levels across the Prep Table, the Smokehouse, and the Cellar. Free on iPhone and iPad.">
+    <style>
+        :root {
+            --paper: #f6edd6;
+            --paper-deep: #efe3c4;
+            --cream: #fffaf0;
+            --ink: #24356e;
+            --ink-soft: #3c4e86;
+            --navy: #1e3268;
+            --wood: #c4894a;
+            --wood-deep: #a56f34;
+            --wood-edge: #8a5a28;
+            --steak: #f08a84;
+            --steak-deep: #e36d6d;
+            --fat: #f6c7b6;
+            --salmon: #f29462;
+            --pork: #e7a0a4;
+            --blue: #3a6fe0;
+            --blue-deep: #2c56b4;
+            --green: #2ea84a;
+            --green-deep: #1f8a38;
+            --red: #e0454e;
+            --herb: #6f9a52;
+            --perfect: #5d6fe0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+                radial-gradient(circle at 80% 30%, rgba(36, 53, 110, 0.05) 0 1px, transparent 1.6px),
+                repeating-linear-gradient(180deg, transparent 0 13px, rgba(36, 53, 110, 0.03) 14px);
+            background-size: 17px 17px, 23px 23px, auto;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #c9d4ff; color: var(--navy); }
+
+        img, svg { display: block; max-width: 100%; }
+
+        a { color: var(--blue-deep); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--cream);
+            color: var(--navy);
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 3px solid var(--navy);
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(246, 237, 214, 0.94);
+            border-bottom: 3px solid var(--navy);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .brand svg { width: 40px; height: 40px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 800;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .nav-links a { color: var(--navy); text-decoration: none; }
+        .nav-links a:hover { color: var(--green-deep); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 3px solid var(--navy);
+            box-shadow: 0 4px 0 var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--cream);
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--navy); }
+        .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--navy); }
+
+        .btn-green { background: linear-gradient(180deg, #45c45e, var(--green-deep)); }
+        .btn-blue { background: linear-gradient(180deg, #6b95f0, var(--blue-deep)); }
+
+        .nav .btn { padding: 8px 12px; font-size: 0.82rem; }
+
+        .hero { position: relative; padding: 36px 22px 8px; }
+
+        .hero-grid {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-grid > *,
+        .track > *,
+        .stages > *,
+        .tools > *,
+        .marks > * { min-width: 0; }
+
+        .kicker {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--blue-deep);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            border: 3px solid var(--navy);
+            padding: 5px 12px;
+            margin-bottom: 14px;
+        }
+
+        h1, h2, h3 { line-height: 1.05; }
+
+        .mark {
+            font-size: clamp(3rem, 7vw, 5.3rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--cream);
+            -webkit-text-stroke: 7px var(--navy);
+            paint-order: stroke fill;
+            text-shadow: 0 5px 0 rgba(30, 50, 104, 0.16);
+            line-height: 0.84;
+            margin-bottom: 16px;
+        }
+
+        .mark span { display: block; }
+
+        .lede {
+            max-width: 36rem;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .text-link {
+            color: var(--navy);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 3px solid var(--navy);
+            padding-bottom: 1px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+        .pills li {
+            background: var(--cream);
+            border: 3px solid var(--navy);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .play-card {
+            background: var(--wood);
+            border: 4px solid var(--navy);
+            border-radius: 28px;
+            box-shadow: 0 10px 0 rgba(30, 50, 104, 0.16);
+            padding: 16px 16px 18px;
+            background-image:
+                repeating-linear-gradient(90deg, transparent 0 18px, rgba(90, 50, 16, 0.06) 19px 20px),
+                linear-gradient(180deg, #d39a58, #c4894a 40%, #b67d3e);
+        }
+
+        .readout {
+            background: var(--cream);
+            border: 3px solid var(--navy);
+            border-radius: 12px;
+            padding: 8px 10px 10px;
+            margin-bottom: 12px;
+        }
+
+        .readout ol {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            list-style: none;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            margin-bottom: 6px;
+        }
+
+        .readout-bar {
+            height: 14px;
+            border-radius: 999px;
+            border: 2px solid var(--navy);
+            background: linear-gradient(90deg, #f7b7b4 0%, #f3d2ea 38%, #d9d7f7 68%, #f08aa0 100%);
+            position: relative;
+        }
+
+        .readout-bar i {
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            margin-top: -4px;
+            border-radius: 50%;
+            background: var(--navy);
+        }
+
+        .readout-bar i:nth-child(1) { left: 12%; }
+        .readout-bar i:nth-child(2) { left: 37%; }
+        .readout-bar i:nth-child(3) { left: 62%; }
+        .readout-bar i:nth-child(4) { left: 86%; }
+
+        .board-svg { width: 100%; height: auto; margin-top: 8px; }
+
+        .prompt {
+            text-align: center;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 8px 0 10px;
+        }
+
+        .cure-face {
+            display: block;
+            width: min(220px, 70%);
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(180deg, #45c45e, var(--green-deep));
+            color: var(--cream);
+            border: 3px solid var(--navy);
+            border-radius: 12px;
+            box-shadow: 0 4px 0 var(--navy);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            padding: 8px 12px;
+        }
+
+        .caption {
+            max-width: 1080px;
+            margin: 10px auto 0;
+            color: var(--ink-soft);
+            font-weight: 800;
+            font-size: 0.92rem;
+            padding: 0 22px;
+        }
+
+        main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 64px; }
+
+        section { margin-top: 28px; }
+
+        .panel {
+            background: var(--cream);
+            border: 4px solid var(--navy);
+            border-radius: 28px;
+            box-shadow: 0 8px 0 rgba(30, 50, 104, 0.1);
+            padding: 22px;
+        }
+
+        .section-head { max-width: 40rem; margin-bottom: 16px; }
+
+        h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 8px; color: var(--navy); }
+
+        .section-head p, .panel > p { font-weight: 700; color: var(--ink-soft); }
+
+        .track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .beat {
+            background: var(--paper);
+            border: 3px solid var(--navy);
+            border-radius: 20px;
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .beat b {
+            display: block;
+            margin: 8px 0 4px;
+            font-size: 1.15rem;
+        }
+
+        .beat p { color: var(--ink-soft); font-weight: 700; font-size: 0.95rem; }
+
+        .dot {
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #6b95f0, var(--blue-deep));
+            color: var(--cream);
+            border: 3px solid var(--navy);
+            font-weight: 800;
+        }
+
+        .stages {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stage {
+            border: 4px solid var(--navy);
+            border-radius: 24px;
+            padding: 16px;
+            min-width: 0;
+            background-image: linear-gradient(180deg, #d7a15e, #c4894a);
+            box-shadow: 0 6px 0 rgba(30, 50, 104, 0.12);
+        }
+
+        .stage svg { width: 100%; height: 120px; margin-bottom: 8px; }
+
+        .stage h3 { color: var(--cream); font-size: 1.35rem; text-shadow: 0 2px 0 var(--navy); margin-bottom: 6px; }
+
+        .stage p { color: var(--navy); font-weight: 750; }
+
+        .stage .tag {
+            display: inline-block;
+            background: var(--cream);
+            border: 2px solid var(--navy);
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr 0.9fr;
+            gap: 12px;
+        }
+
+        .tool { min-width: 0; }
+        .tool h3 { font-size: 1.35rem; margin: 8px 0 6px; }
+        .tool p { font-weight: 700; color: var(--ink-soft); }
+        .tool.thick { background: #fde8e4; }
+        .tool.preview { background: #ece9ff; }
+        .tool.check { background: #e5f8ea; }
+
+        .slabs {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 72px;
+            margin-top: 12px;
+        }
+
+        .slabs i {
+            display: block;
+            flex: 1;
+            border: 3px solid var(--navy);
+            border-radius: 10px 10px 6px 6px;
+            background: linear-gradient(180deg, #f7b2ac, var(--steak-deep));
+        }
+
+        .slabs i:nth-child(1) { height: 34%; }
+        .slabs i:nth-child(2) { height: 62%; }
+        .slabs i:nth-child(3) { height: 100%; }
+
+        .marks {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 12px;
+        }
+
+        .ribbon-list { list-style: none; display: grid; gap: 10px; }
+
+        .ribbon-list li {
+            background: var(--paper);
+            border: 3px solid var(--navy);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        .ribbon-list b {
+            display: block;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .ribbon-list span { font-weight: 700; color: var(--ink-soft); }
+
+        .uneven {
+            background: var(--cream);
+            border: 4px solid var(--navy);
+            border-radius: 24px;
+            padding: 18px 16px 16px;
+            text-align: center;
+        }
+
+        .banner {
+            display: inline-block;
+            background: var(--red);
+            color: var(--cream);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 3px solid var(--navy);
+            padding: 6px 14px;
+            margin-bottom: 10px;
+            clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+        }
+
+        .banner.good { background: var(--green); }
+
+        .uneven p { font-weight: 700; color: var(--ink-soft); }
+
+        .ticket {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 28px;
+            margin-top: 8px;
+        }
+
+        .ticket div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 2px dashed rgba(36, 53, 110, 0.28);
+            padding: 9px 0;
+        }
+
+        .ticket dt {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-deep);
+        }
+
+        .ticket dd { font-weight: 800; text-align: right; }
+
+        .fine {
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            max-width: 46rem;
+        }
+
+        .fine a { font-weight: 800; }
+
+        .close {
+            margin-top: 28px;
+            background-image: linear-gradient(180deg, #d7a15e, #c4894a);
+            color: var(--navy);
+            border-radius: 28px;
+            border: 4px solid var(--navy);
+            padding: 26px 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            box-shadow: 0 8px 0 rgba(30, 50, 104, 0.16);
+        }
+
+        .close h2 { color: var(--cream); -webkit-text-stroke: 4px var(--navy); paint-order: stroke fill; }
+        .close p { font-weight: 800; max-width: 36rem; margin-top: 6px; }
+
+        footer {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 8px 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--navy);
+            font-weight: 800;
+            border-top: 3px solid transparent;
+        }
+
+        footer a { color: var(--navy); text-decoration: none; border-bottom: 2px solid transparent; }
+        footer a:hover { border-bottom-color: var(--navy); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid, .tools, .marks, .stages { grid-template-columns: minmax(0, 1fr); }
+            .track { grid-template-columns: 1fr 1fr; }
+            .ticket { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links .quiet { display: none; }
+            .track { grid-template-columns: minmax(0, 1fr); }
+            .close { flex-direction: column; align-items: flex-start; }
+            .hero, .nav, main, footer, .caption { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.78rem; letter-spacing: 0; gap: 6px; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav-links { gap: 10px; }
+            .nav .btn { padding: 7px 10px; font-size: 0.75rem; }
+            .mark { font-size: 2.7rem; -webkit-text-stroke-width: 4px; }
+            .lede, .caption, .fine, .beat p, .stage p { overflow-wrap: break-word; }
+            .panel, .close { padding: 18px 16px; }
+            .btn { white-space: normal; text-align: center; }
+            .nav .btn { white-space: nowrap; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M14 26 L32 16 L50 26 L32 36 Z" fill="#f4f8fc" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M14 26 V42 L32 52 V36 Z" fill="#d5e3f4" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M50 26 V42 L32 52 V36 Z" fill="#fff" stroke="#24356e" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                BrineCure
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#play">How to play</a>
+                <a class="quiet" href="#stages">Stages</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="btn btn-blue" href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <p class="kicker">Casual curing puzzle</p>
+                <h1 class="mark"><span>Brine</span><span>Cure</span></h1>
+                <p class="lede">Every cut is split into zones of different thickness. Place the salt, read how it will travel, and tap CURE. The job is to land every zone in the window — never under-cured, never over-salted.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-green" href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="text-link" href="privacy.html">Privacy</a>
+                </div>
+                <ul class="pills">
+                    <li>Free</li>
+                    <li>Casual</li>
+                    <li>Ages 4+</li>
+                    <li>English</li>
+                    <li>iPhone &amp; iPad</li>
+                    <li>No ads</li>
+                </ul>
+            </div>
+            <figure class="play-card">
+                <div class="readout" aria-hidden="true">
+                    <ol>
+                        <li>1</li>
+                        <li>2</li>
+                        <li>3</li>
+                        <li>4</li>
+                    </ol>
+                    <div class="readout-bar">
+                        <i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+                <svg class="board-svg" viewBox="0 0 280 250" role="img" aria-label="A steak on a wooden board. Numbered points sit on the cut, and two of them hold piles of salt.">
+                    <path d="M78 62c-8-28 48-46 92-30 38-18 78 6 86 48 10 46-8 96-48 118-36 20-96 12-122-28-22-34-16-78-8-108z" fill="#f08a84" stroke="#24356e" stroke-width="4"/>
+                    <path d="M104 78c28 10 52 8 78 22M96 118c30 6 48 18 70 16M118 156c22 8 40 6 58 18" fill="none" stroke="#f6c7b6" stroke-width="4" stroke-linecap="round"/>
+                    <g>
+                        <ellipse cx="168" cy="78" rx="26" ry="16" fill="#fff" opacity="0.55"/>
+                        <ellipse cx="168" cy="86" rx="16" ry="6" fill="#d5e3f4"/>
+                        <ellipse cx="168" cy="78" rx="15" ry="10" fill="#fff" stroke="#24356e" stroke-width="2.4"/>
+                        <ellipse cx="162" cy="75" rx="5" ry="3" fill="#f4f8fc"/>
+                        <text x="168" y="82" text-anchor="middle" fill="#24356e" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="11" font-weight="800">4</text>
+                    </g>
+                    <g>
+                        <ellipse cx="108" cy="168" rx="24" ry="14" fill="#fff" opacity="0.5"/>
+                        <ellipse cx="108" cy="176" rx="15" ry="6" fill="#d5e3f4"/>
+                        <ellipse cx="108" cy="168" rx="14" ry="9" fill="#fff" stroke="#24356e" stroke-width="2.4"/>
+                        <text x="108" y="172" text-anchor="middle" fill="#24356e" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="11" font-weight="800">2</text>
+                    </g>
+                    <g>
+                        <ellipse cx="96" cy="104" rx="16" ry="11" fill="#e7c48a" stroke="#24356e" stroke-width="2.4"/>
+                        <ellipse cx="96" cy="102" rx="10" ry="6" fill="#f3d7a4" stroke="#24356e" stroke-width="1.6"/>
+                        <text x="96" y="107" text-anchor="middle" fill="#24356e" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="800">1</text>
+                    </g>
+                    <g>
+                        <ellipse cx="142" cy="128" rx="16" ry="11" fill="#e7c48a" stroke="#24356e" stroke-width="2.4"/>
+                        <ellipse cx="142" cy="126" rx="10" ry="6" fill="#f3d7a4" stroke="#24356e" stroke-width="1.6"/>
+                        <text x="142" y="131" text-anchor="middle" fill="#24356e" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="800">3</text>
+                    </g>
+                    <g>
+                        <ellipse cx="138" cy="206" rx="16" ry="11" fill="#e7c48a" stroke="#24356e" stroke-width="2.4"/>
+                        <ellipse cx="138" cy="204" rx="10" ry="6" fill="#f3d7a4" stroke="#24356e" stroke-width="1.6"/>
+                        <text x="138" y="209" text-anchor="middle" fill="#24356e" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="800">3</text>
+                    </g>
+                </svg>
+                <p class="prompt">Tap a salt point.<br>Then tap CURE.</p>
+                <span class="cure-face" aria-hidden="true">CURE</span>
+            </figure>
+        </div>
+    </section>
+    <p class="caption">Twelve handcrafted cuts. The strip above the meat is the live readout — check the spread before you commit.</p>
+
+    <main id="content">
+        <section id="play" class="panel">
+            <div class="section-head">
+                <h2>Set the salt, then let it travel.</h2>
+                <p>A level is one cut. You choose the points, the brine does the walking, and you can retry the moment a zone misses the window. No lives, no timer, no currency.</p>
+            </div>
+            <div class="track">
+                <article class="beat">
+                    <span class="dot">1</span>
+                    <b>Place</b>
+                    <p>Tap the salt points you want. Empty coins are still waiting. A white pile means that point is in the cure.</p>
+                </article>
+                <article class="beat">
+                    <span class="dot">2</span>
+                    <b>Read</b>
+                    <p>The strip over the board previews the spread. Use it before you lock the placement in.</p>
+                </article>
+                <article class="beat">
+                    <span class="dot">3</span>
+                    <b>Cure</b>
+                    <p>Tap CURE and watch diffusion move tick by tick from zone to neighboring zone.</p>
+                </article>
+                <article class="beat">
+                    <span class="dot">4</span>
+                    <b>Judge</b>
+                    <p>Every zone needs the sweet spot. Inside the window, the cut is cured. Outside it, you retry on the spot.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="stages">
+            <div class="section-head">
+                <h2>Three rooms, twelve cuts.</h2>
+                <p>The set is handcrafted and split into three stages. Later boards ask for a correction while the cure is already running.</p>
+            </div>
+            <div class="stages">
+                <article class="stage">
+                    <p class="tag">Stage 1</p>
+                    <svg viewBox="0 0 220 120" aria-hidden="true">
+                        <path d="M40 34c-4-16 28-26 54-16 22-12 48 4 52 28 6 26-4 52-28 62-20 10-54 6-68-16-12-18-10-42-10-58z" fill="#f08a84" stroke="#24356e" stroke-width="3"/>
+                        <path d="M58 46c16 6 30 4 44 12M70 72c14 4 24 8 36 6" fill="none" stroke="#f6c7b6" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>The Prep Table</h3>
+                    <p>Asymmetric steak. Learn where a pile belongs, and how salt leaves one zone for the next.</p>
+                </article>
+                <article class="stage">
+                    <p class="tag">Stage 2</p>
+                    <svg viewBox="0 0 220 120" aria-hidden="true">
+                        <ellipse cx="108" cy="62" rx="62" ry="40" fill="#e7a0a4" stroke="#24356e" stroke-width="3"/>
+                        <circle cx="146" cy="62" r="14" fill="#f6edd6" stroke="#24356e" stroke-width="3"/>
+                        <path d="M70 50c16 8 28 6 40 14" fill="none" stroke="#f8d0cc" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>The Smokehouse</h3>
+                    <p>Denser pork, more zones. Thickness slows the spread, so a thick patch keeps salt from rushing through.</p>
+                </article>
+                <article class="stage">
+                    <p class="tag">Stage 3</p>
+                    <svg viewBox="0 0 220 120" aria-hidden="true">
+                        <path d="M48 28c40-20 110-16 128 28 8 20-2 40-20 46-28 10-40 28-70 22-36-8-58-6-62-28-4-22 4-52 24-68z" fill="#f29462" stroke="#24356e" stroke-width="3"/>
+                        <path d="M78 78c8-20 10-36 8-48" fill="none" stroke="#f8e2c8" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M96 36c8 10 10 22 8 36M112 40c6 10 8 20 6 32M128 48c4 8 5 16 4 24" fill="none" stroke="#f8e2c8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h3>The Cellar</h3>
+                    <p>Delicate salmon. Advanced levels add a checkpoint, so you can place a second salt partway through the run.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="tools" id="craft">
+            <article class="panel tool thick">
+                <p class="kicker">Diffusion</p>
+                <h3>Thickness bends the path</h3>
+                <p>A thin zone lets salt cross into its neighbors quickly. A thick one holds the brine back. The same pile finishes differently on a different cut.</p>
+                <div class="slabs" aria-hidden="true"><i></i><i></i><i></i></div>
+            </article>
+            <article class="panel tool preview">
+                <p class="kicker">Readout</p>
+                <h3>Look before you cure</h3>
+                <p>The strip above the meat is a live preview of the spread. On the store screens, a settled gradient sits over a cured board, and red segments sit over an uneven one.</p>
+            </article>
+            <article class="panel tool check">
+                <p class="kicker">Checkpoint</p>
+                <h3>Re-salt mid-run</h3>
+                <p>Later levels pause partway through. Add another pile, then let the remaining ticks finish the cure.</p>
+            </article>
+        </section>
+
+        <section class="marks" id="marks">
+            <article class="panel">
+                <div class="section-head">
+                    <h2>Fewer piles, higher mark.</h2>
+                    <p>A finished window can show a green WELL CURED banner. The listing names three mastery marks — COMPLETE, CLEAN, and PERFECT — and ties them to how few salt points you used. It does not print the numeric line between the three. The store screen shows PERFECT under the banner.</p>
+                </div>
+                <ul class="ribbon-list">
+                    <li><b>Complete</b><span>Named on the listing, scored by salt points.</span></li>
+                    <li><b>Clean</b><span>Named on the listing, scored by salt points.</span></li>
+                    <li><b>Perfect</b><span>The mark under WELL CURED in the store screenshots.</span></li>
+                </ul>
+            </article>
+            <aside class="uneven">
+                <p class="banner">Uneven cure</p>
+                <p>Miss the window and the banner turns red. RETRY puts the same cut back on the board. LEVEL SELECT sends you to the other cuts. Retries are instant and unlimited.</p>
+                <p class="banner good" style="margin-top:16px">Well cured</p>
+                <p>Clear it, and you can go on to the next level or try the same cut again for a sharper mark.</p>
+            </aside>
+        </section>
+
+        <section id="facts" class="panel">
+            <div class="section-head">
+                <h2>Free, in English, on the device.</h2>
+                <p>Version 1.0 is a quiet puzzle: place salt, read the strip, cure the cut. The listing has no ads and no Game Center.</p>
+            </div>
+            <dl class="ticket">
+                <div><dt>Price</dt><dd>Free</dd></div>
+                <div><dt>Category</dt><dd>Casual · Puzzle</dd></div>
+                <div><dt>Age</dt><dd>4+</dd></div>
+                <div><dt>Language</dt><dd>English</dd></div>
+                <div><dt>Version</dt><dd>1.0</dd></div>
+                <div><dt>Size</dt><dd>127.1 MB</dd></div>
+                <div><dt>Requires</dt><dd>iOS 15.0 or later</dd></div>
+                <div><dt>Layout</dt><dd>Designed for iPad</dd></div>
+                <div><dt>Game Center</dt><dd>Off</dd></div>
+                <div><dt>Ads</dt><dd>None in this version</dd></div>
+            </dl>
+            <p class="fine">Made for iPhone and iPad. The store page also lists iPod touch, Mac with Apple silicon on macOS 12 or later, and Apple Vision, and it says the app is not verified for macOS. The App Store privacy label says the developer does not collect data from the app. The <a href="privacy.html">privacy note</a> covers salt points, mastery marks, and what version 1.0 leaves out.</p>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>Balance the brine.</h2>
+                <p>Twelve cuts, three rooms, and a sweet spot on every zone. Place less salt than you think, then prove it.</p>
+            </div>
+            <a class="btn btn-green" href="https://apps.apple.com/us/app/brinecure/id6841439405?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <span>BrineCure</span>
+        <span>© Ahmed Saeed 2026</span>
+        <a href="privacy.html">Privacy</a>
+    </footer>
+</body>
+</html>
